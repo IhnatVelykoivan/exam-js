@@ -1,0 +1,288 @@
+/* =======================================================================
+   Name/Value Pair Manager — Stylesheet
+   Okten School JS Exam · Task 1
+   ======================================================================= */
+
+/* ── Reset & Base ──────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --clr-primary:      #4f46e5;
+  --clr-primary-dark: #4338ca;
+  --clr-primary-bg:   #e0e7ff;
+  --clr-primary-light:#c7d2fe;
+  --clr-surface:      #ffffff;
+  --clr-page-bg:      #eef0fb;
+  --clr-text:         #1e2a3a;
+  --clr-text-muted:   #6b7280;
+  --clr-border:       #c7d2fe;
+  --clr-success:      #15803d;
+  --clr-success-bg:   #f0fdf4;
+  --clr-success-bdr:  #16a34a;
+  --clr-error:        #b91c1c;
+  --clr-error-bg:     #fff5f5;
+  --clr-error-bdr:    #fca5a5;
+  --radius:           8px;
+  --shadow:           0 4px 24px rgba(79, 70, 229, 0.10);
+  --transition:       0.18s ease;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--clr-page-bg);
+  color: var(--clr-text);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+}
+
+/* ── Card Container ────────────────────────────────────────────────────── */
+.container {
+  background: var(--clr-surface);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 2rem 2.25rem;
+  width: 100%;
+  max-width: 780px;
+}
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+.app-header {
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 2px solid var(--clr-primary-bg);
+}
+
+.app-header h1 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--clr-primary-dark);
+  letter-spacing: -0.3px;
+}
+
+/* ── Rows ──────────────────────────────────────────────────────────────── */
+/* Both input-row and list-row share a two-column layout:
+   [label + control]  [button column] */
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+}
+
+.list-row {
+  margin-top: 1.75rem;
+  align-items: start;
+}
+
+.input-row {
+  align-items: end;
+}
+
+/* ── Field ─────────────────────────────────────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0; /* allow text truncation */
+}
+
+.field-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.count-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--clr-primary-bg);
+  color: var(--clr-primary);
+  padding: 0.1rem 0.5rem;
+  border-radius: 20px;
+}
+
+.text-input {
+  height: 2.6rem;
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: 0 0.85rem;
+  font-size: 0.95rem;
+  color: var(--clr-text);
+  background: #fafbff;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  width: 100%;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.hint {
+  font-size: 0.74rem;
+  color: var(--clr-text-muted);
+  line-height: 1.4;
+}
+
+.hint code {
+  background: var(--clr-primary-bg);
+  color: var(--clr-primary-dark);
+  padding: 0.05rem 0.3rem;
+  border-radius: 3px;
+  font-family: 'Consolas', monospace;
+  font-size: 0.72rem;
+}
+
+/* ── Listbox ───────────────────────────────────────────────────────────── */
+.pair-list {
+  width: 100%;
+  height: 230px;
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: 0.35rem;
+  font-size: 0.9rem;
+  font-family: 'Consolas', 'Courier New', monospace;
+  color: var(--clr-text);
+  background: #fafbff;
+  resize: vertical;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.pair-list:focus {
+  outline: none;
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.pair-list option {
+  padding: 0.35rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 1px;
+}
+
+.pair-list option:checked {
+  background: var(--clr-primary-bg);
+  color: var(--clr-primary-dark);
+  font-weight: 600;
+}
+
+/* ── Button Column ─────────────────────────────────────────────────────── */
+.btn-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 138px;
+}
+
+/* Align "Add" button with the bottom of the input */
+.input-row .btn-col {
+  padding-bottom: 1.5rem; /* = hint line-height offset */
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.btn {
+  padding: 0.58rem 1rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform 0.1s;
+  width: 100%;
+  text-align: center;
+  letter-spacing: 0.1px;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--clr-primary);
+  outline-offset: 2px;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-primary   { background: var(--clr-primary);   color: #fff; }
+.btn-primary:hover { background: var(--clr-primary-dark); }
+
+.btn-secondary   { background: var(--clr-primary-bg); color: #3730a3; }
+.btn-secondary:hover { background: var(--clr-primary-light); }
+
+.btn-danger   { background: #fee2e2; color: var(--clr-error); }
+.btn-danger:hover { background: var(--clr-error-bdr); color: #fff; }
+
+/* ── Feedback Banner ───────────────────────────────────────────────────── */
+.message {
+  min-height: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 6px;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.message.visible {
+  max-height: 60px;
+  padding: 0.45rem 0.85rem;
+  margin-top: 0.6rem;
+}
+
+.message.error {
+  color: var(--clr-error);
+  background: var(--clr-error-bg);
+  border-left: 3px solid var(--clr-error-bdr);
+}
+
+.message.success {
+  color: var(--clr-success);
+  background: var(--clr-success-bg);
+  border-left: 3px solid var(--clr-success-bdr);
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────── */
+
+/* Tablet (≤700px): stack columns */
+@media (max-width: 700px) {
+  .container {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .input-row .btn-col {
+    padding-bottom: 0;
+    flex-direction: row;
+  }
+
+  .list-btn-col {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* Mobile (≤420px) */
+@media (max-width: 420px) {
+  body { padding: 1rem 0.5rem; }
+  .app-header h1 { font-size: 1.2rem; }
+  .pair-list { height: 180px; }
+
+  .list-btn-col {
+    flex-direction: column;
+  }
+}

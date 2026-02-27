@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post Details — JSONPlaceholder App</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="page">
+
+      <header class="page-header">
+        <!--
+          history.back() lets the user return to user-details.html
+          with the correct user ID already in the URL.
+        -->
+        <a href="#" onclick="history.back(); return false;" class="back-link" aria-label="Back to previous page">
+          &#8592; Back
+        </a>
+        <h1 id="pageTitle">Post Details</h1>
+      </header>
+
+      <main>
+
+        <!-- ── Post Info Block (top of page) ──────────────────────── -->
+        <section id="postInfo" aria-label="Post information" aria-live="polite">
+          <!-- Populated by post-details.js -->
+        </section>
+
+        <!-- ── Comments Section ────────────────────────────────────── -->
+        <section aria-label="Post comments">
+          <h2 class="section-title">Comments</h2>
+          <div id="commentsGrid" class="comments-grid" aria-live="polite">
+            <!-- Comment cards injected by post-details.js -->
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <script src="js/post-details.js"></script>
+  </body>
+</html>

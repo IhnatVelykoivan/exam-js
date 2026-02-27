@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Details — JSONPlaceholder App</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="page">
+
+      <header class="page-header">
+        <a href="index.html" class="back-link" aria-label="Back to users list">&#8592; Users</a>
+        <h1 id="pageTitle">User Details</h1>
+      </header>
+
+      <main>
+
+        <!-- ── User Info Block (top of page) ──────────────────────── -->
+        <section id="userInfo" aria-label="User information" aria-live="polite">
+          <!-- Populated by user-details.js -->
+        </section>
+
+        <!-- ── Posts Button (90 % wide, centered, below user block) ── -->
+        <div class="show-posts-wrapper">
+          <button
+            id="showPostsBtn"
+            class="btn-show-posts"
+            aria-label="Load and show posts of current user"
+          >
+            Posts of Current User
+          </button>
+        </div>
+
+        <!-- ── Posts Section (hidden until button is clicked) ─────── -->
+        <section id="postsSection" class="posts-section" aria-label="User posts" aria-live="polite">
+          <h2 class="section-title">Posts</h2>
+          <div id="postsGrid" class="posts-grid">
+            <!-- Post cards injected by user-details.js -->
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <script src="js/user-details.js"></script>
+  </body>
+</html>

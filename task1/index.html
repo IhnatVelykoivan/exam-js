@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Name/Value Pair Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="app-header">
+        <h1>Name/Value Pair Manager</h1>
+      </header>
+
+      <main class="app-main">
+
+        <!-- ── Input Row ──────────────────────────────────────── -->
+        <div class="row input-row">
+          <div class="field">
+            <label for="pairInput" class="field-label">Name/Value Pair</label>
+            <input
+              type="text"
+              id="pairInput"
+              class="text-input"
+              placeholder="Name = Value"
+              aria-label="Enter a name/value pair"
+              aria-describedby="inputHint"
+              autocomplete="off"
+            />
+            <span id="inputHint" class="hint">
+              Format: <code>Name = Value</code> — alphanumeric names &amp; values only
+            </span>
+          </div>
+
+          <div class="btn-col">
+            <button id="addBtn" class="btn btn-primary" aria-label="Add pair to list">
+              Add
+            </button>
+          </div>
+        </div>
+
+        <!-- ── Feedback Banner ────────────────────────────────── -->
+        <div id="message" class="message" role="alert" aria-live="polite"></div>
+
+        <!-- ── List Row ───────────────────────────────────────── -->
+        <div class="row list-row">
+          <div class="field">
+            <label for="pairList" class="field-label">
+              Name/Value Pair List
+              <span id="pairCount" class="count-badge">0 items</span>
+            </label>
+            <select
+              id="pairList"
+              class="pair-list"
+              multiple
+              aria-label="Name/value pair list — select items to delete"
+              aria-multiselectable="true"
+            >
+              <!-- Options injected by app.js -->
+            </select>
+          </div>
+
+          <div class="btn-col list-btn-col">
+            <button id="sortNameBtn"  class="btn btn-secondary" aria-label="Sort list ascending by name">
+              Sort by Name
+            </button>
+            <button id="sortValueBtn" class="btn btn-secondary" aria-label="Sort list ascending by value">
+              Sort by Value
+            </button>
+            <button id="deleteBtn"    class="btn btn-danger"    aria-label="Delete selected items from list">
+              Delete
+            </button>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

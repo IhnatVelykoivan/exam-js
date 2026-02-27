@@ -1,0 +1,465 @@
+/* =======================================================================
+   JSONPlaceholder Multi-page App — Shared Stylesheet
+   Okten School JS Exam · Task 2
+   ======================================================================= */
+
+/* ── Reset & Base ──────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --clr-primary:      #4f46e5;
+  --clr-primary-dark: #4338ca;
+  --clr-primary-bg:   #e0e7ff;
+  --clr-primary-light:#c7d2fe;
+  --clr-surface:      #ffffff;
+  --clr-page-bg:      #eef0fb;
+  --clr-text:         #1e2a3a;
+  --clr-text-muted:   #6b7280;
+  --clr-border:       #dde3f8;
+  --clr-error:        #b91c1c;
+  --clr-error-bg:     #fff5f5;
+  --radius-sm:        8px;
+  --radius-md:        12px;
+  --shadow-sm:        0 2px 10px rgba(79, 70, 229, 0.08);
+  --shadow-md:        0 4px 20px rgba(79, 70, 229, 0.12);
+  --transition:       0.18s ease;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--clr-page-bg);
+  color: var(--clr-text);
+  min-height: 100vh;
+}
+
+a { color: inherit; }
+
+/* ── Page Wrapper ──────────────────────────────────────────────────────── */
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+/* ── Page Header ───────────────────────────────────────────────────────── */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--clr-primary-dark);
+  letter-spacing: -0.3px;
+}
+
+/* ── Back Link ─────────────────────────────────────────────────────────── */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--clr-primary-bg);
+  color: var(--clr-primary-dark);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+  white-space: nowrap;
+}
+
+.back-link:hover { background: var(--clr-primary-light); }
+
+/* ── Section Title ─────────────────────────────────────────────────────── */
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--clr-primary-dark);
+  margin-bottom: 1.25rem;
+}
+
+/* ── Shared Details Button (on user & post cards) ──────────────────────── */
+.details-btn {
+  display: inline-block;
+  background: var(--clr-primary);
+  color: #fff;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  padding: 0.48rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background var(--transition);
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.details-btn:hover { background: var(--clr-primary-dark); }
+
+/* ── Loading Spinner ───────────────────────────────────────────────────── */
+.loading {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 3.5rem 0;
+  color: var(--clr-primary);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.spinner {
+  width: 38px;
+  height: 38px;
+  border: 3.5px solid var(--clr-primary-bg);
+  border-top-color: var(--clr-primary);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Error State ───────────────────────────────────────────────────────── */
+.error {
+  grid-column: 1 / -1;
+  color: var(--clr-error);
+  background: var(--clr-error-bg);
+  border: 1.5px solid #fca5a5;
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.5rem;
+  font-weight: 500;
+}
+
+/* =======================================================================
+   INDEX PAGE — Users Grid (2 per row)
+   ======================================================================= */
+
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* ── User Card ─────────────────────────────────────────────────────────── */
+.user-card {
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.user-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.user-card-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.user-id {
+  background: var(--clr-primary-bg);
+  color: var(--clr-primary-dark);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.user-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  line-height: 1.35;
+}
+
+/* =======================================================================
+   USER DETAILS PAGE
+   ======================================================================= */
+
+/* ── User Detail Card ──────────────────────────────────────────────────── */
+.user-detail-card {
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2rem;
+}
+
+.detail-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.94rem;
+}
+
+.detail-row:last-child { border-bottom: none; }
+
+.detail-label {
+  font-weight: 600;
+  color: var(--clr-primary);
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.detail-value { color: var(--clr-text); }
+
+.detail-value a {
+  color: var(--clr-primary);
+  text-decoration: none;
+}
+
+.detail-value a:hover { text-decoration: underline; }
+
+/* ── Sub-section (Address, Company) ───────────────────────────────────── */
+.detail-section {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--clr-primary-bg);
+}
+
+.detail-section-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--clr-primary-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 0.4rem;
+}
+
+/* ── "Posts of Current User" Button — 90% wide, centered ──────────────── */
+.show-posts-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.btn-show-posts {
+  width: 90%;
+  padding: 0.9rem 2rem;
+  background: var(--clr-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  transition: background var(--transition), transform 0.1s;
+}
+
+.btn-show-posts:hover:not(:disabled) { background: var(--clr-primary-dark); }
+.btn-show-posts:active:not(:disabled) { transform: scale(0.99); }
+
+.btn-show-posts:disabled {
+  background: #a5b4fc;
+  cursor: not-allowed;
+}
+
+/* ── Posts Grid (5 per row) ────────────────────────────────────────────── */
+.posts-section { display: none; } /* revealed by JS */
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+/* ── Post Card ─────────────────────────────────────────────────────────── */
+.post-card {
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.post-id {
+  background: var(--clr-primary-bg);
+  color: var(--clr-primary-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  align-self: flex-start;
+}
+
+.post-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  line-height: 1.45;
+  flex: 1;
+  /* clamp long titles to 4 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* =======================================================================
+   POST DETAILS PAGE
+   ======================================================================= */
+
+/* ── Post Detail Card ──────────────────────────────────────────────────── */
+.post-detail-card {
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2.5rem;
+}
+
+.post-body-row {
+  align-items: flex-start;
+}
+
+.post-body-text {
+  color: var(--clr-text);
+  line-height: 1.75;
+  font-size: 0.95rem;
+  white-space: pre-line; /* preserve newlines in API body */
+}
+
+/* ── Comments Grid (4 per row) ─────────────────────────────────────────── */
+.comments-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+/* ── Comment Card ──────────────────────────────────────────────────────── */
+.comment-card {
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform var(--transition);
+}
+
+.comment-card:hover { transform: translateY(-2px); }
+
+.comment-id {
+  background: var(--clr-primary-bg);
+  color: var(--clr-primary-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 20px;
+  align-self: flex-start;
+}
+
+.comment-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  line-height: 1.4;
+}
+
+.comment-email {
+  font-size: 0.78rem;
+  color: var(--clr-primary);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.comment-email:hover { text-decoration: underline; }
+
+.comment-body {
+  font-size: 0.82rem;
+  color: var(--clr-text-muted);
+  line-height: 1.6;
+}
+
+/* =======================================================================
+   RESPONSIVE BREAKPOINTS
+   ======================================================================= */
+
+/* Large tablets / small desktops */
+@media (max-width: 1100px) {
+  .posts-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Tablets */
+@media (max-width: 860px) {
+  .posts-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .comments-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Small tablets */
+@media (max-width: 640px) {
+  .users-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .posts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .comments-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page-header h1 { font-size: 1.4rem; }
+
+  .user-detail-card,
+  .post-detail-card {
+    padding: 1.25rem;
+  }
+
+  .btn-show-posts { width: 100%; }
+}
+
+/* Mobile */
+@media (max-width: 420px) {
+  .page { padding: 1rem 0.75rem 2rem; }
+
+  .posts-grid,
+  .comments-grid {
+    grid-template-columns: 1fr;
+  }
+}
